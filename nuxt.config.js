@@ -3,7 +3,7 @@ export default {
   target : 'static',
 
   server : {
-    port : 3005
+    port : process.env.PORT || 3005
   },
 
   router: {

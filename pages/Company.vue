@@ -7,11 +7,11 @@
             <div class="d-flex justify-content-between align-items-right col-12">
               <!-- <h3 class="text-primary">Company List</h3> -->
               <div>
-                <SearchForm2 />
+                <SearchForm2 @search="handleSearch" />
               </div>
-              <div class="mr-2">
-                <button type="button" data-bs-toggle="modal" data-bs-target="#addCompany" class="custom-btn btn-2">
-                  Add
+              <div class="mr-2 d-flex gap-2">
+                <button type="button" data-bs-toggle="modal" data-bs-target="#addCompany" class="btn btn-primary">
+                  Add Company
                 </button>
               </div>
             </div>
@@ -28,7 +28,7 @@
                     <i data-bs-dismiss="modal" class="bi btn btn-sm text-danger fs-4 bi-x-square-fill"></i>
                   </div>
                   <div class="modal-body">
-                    <AddCompanyForm />
+                    <AddCompanyForm @companyUpdated="handleCompanyUpdated" />
                   </div>
                 </div>
               </div>
@@ -46,7 +46,7 @@
                     <i data-bs-dismiss="modal" class="bi btn btn-sm text-danger fs-4 bi-x-square-fill"></i>
                   </div>
                   <div class="modal-body">
-                    <AddCompanyForm :company="selectedCompany" />
+                    <AddCompanyForm :company="selectedCompany" @companyUpdated="handleCompanyUpdated" />
                   </div>
                 </div>
               </div>
@@ -54,10 +54,16 @@
 
             <!-- Company MODE -->
             <div>
+              <div v-if="searchTerm" class="mb-2">
+                <small class="text-muted">
+                  Showing {{ filteredCompanies.length }} of {{ companies.length }} companies
+                </small>
+              </div>
               <div class="tableFixHead2">
                 <table class="table table-striped mt-4">
                   <thead class="text-capitalize fw-bolder text-primary">
                     <tr>
+                      <th scope="col" class="header-cell col">#</th>
                       <th scope="col" class="header-cell col">Name</th>
                       <th scope="col" class="header-cell col">Tel-1</th>
                       <th scope="col" class="header-cell col">Tel-2</th>
@@ -65,13 +71,22 @@
                       <th scope="col" class="header-cell col">Address-2</th>
                       <th scope="col" class="header-cell col">Location</th>
                       <th scope="col" class="header-cell col">Email</th>
+                      <th scope="col" class="header-cell col">Id</th>
                       <th scope="col" class="header-cell col">Serial Number</th>
                       <th scope="col" class="header-cell col"></th>
                     </tr>
                   </thead>
 
                   <tbody>
-                    <tr v-for="(company, index) in companies" :key="company.id">
+                    <tr v-if="filteredCompanies.length === 0">
+                      <td colspan="11" class="text-center text-muted py-5">
+                        <i class="bi bi-search fs-3 d-block mb-2"></i>
+                        <p v-if="searchTerm">No companies found matching "{{ searchTerm }}"</p>
+                        <p v-else>No companies available. Click "Add Company" to create one.</p>
+                      </td>
+                    </tr>
+                    <tr v-for="(company, index) in filteredCompanies" :key="company.id">
+                      <td>{{ index + 1 }}</td>
                       <td>{{ company.name }}</td>
                       <td>{{ company.tel1 }}</td>
                       <td>{{ company.tel2 }}</td>
@@ -79,6 +94,7 @@
                       <td>{{ company.address2 }}</td>
                       <td>{{ company.location }}</td>
                       <td>{{ company.email }}</td>
+                      <td>{{ company.id }}</td>
                       <td class="text-center">
                         <button type="button" data-bs-toggle="modal" data-bs-target="#viewCompanySerial"
                           class="btn btn-secondary rounded-3" @click="selectCompany(company)">
@@ -226,6 +242,8 @@
         </div>
       </div>
 
+
+
     </div>
   </div>
 </template>
@@ -244,6 +262,29 @@ export default {
       company: {}
     };
   },
+
+  computed: {
+    filteredCompanies() {
+      if (!this.searchTerm || this.searchTerm.trim() === '') {
+        return this.companies;
+      }
+
+      const searchLower = this.searchTerm.toLowerCase().trim();
+      return this.companies.filter(company => {
+        return (
+          (company.name && company.name.toLowerCase().includes(searchLower)) ||
+          (company.email && company.email.toLowerCase().includes(searchLower)) ||
+          (company.tel1 && company.tel1.toLowerCase().includes(searchLower)) ||
+          (company.tel2 && company.tel2.toLowerCase().includes(searchLower)) ||
+          (company.address1 && company.address1.toLowerCase().includes(searchLower)) ||
+          (company.address2 && company.address2.toLowerCase().includes(searchLower)) ||
+          (company.location && company.location.toLowerCase().includes(searchLower)) ||
+          (company.id && company.id.toString().includes(searchLower))
+        );
+      });
+    }
+  },
+
   methods: {
     async fetchCompanies() {
       try {
@@ -318,6 +359,15 @@ export default {
       };
       this.$store.commit("showSimpleYesOrNo2", payload);
     },
+
+    handleSearch(searchValue) {
+      this.searchTerm = searchValue;
+    },
+
+    handleCompanyUpdated() {
+      // Refresh the company list after add or update
+      this.fetchCompanies();
+    }
   },
 
   mounted() {

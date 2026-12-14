@@ -7,44 +7,46 @@ import axios from '@nuxtjs/axios'
 export const state = () => ({
   // urlBase: "http://192.168.100.37:8081/updateronline/",
   // urlBase: "/test/",
-  urlBase: "http://auto.rigelos.com:8083/test/",
+  // urlBase: "http://auto.rigelos.com:8083/test/",
+  urlBase: "http://109.199.110.41:8083/test/",
+
 
   // urlBase: "http://auto.rigelos.com:81/test/",
   dialoginfo: "",
-  url:'',
+  url: '',
   yesorNoClickFunc: { yesfunc: undefined, nofunc: undefined },
 })
 
 
 export const getters = {
-  fetchData: (state)=>{
- 
+  fetchData: (state) => {
+
     try {
-        let response =  this.$axios.get(
-          // state.urlBase + process.env.NUXT_ENV_ADD_CUSTOMER,
-          state.url
-        );
+      let response = this.$axios.get(
+        // state.urlBase + process.env.NUXT_ENV_ADD_CUSTOMER,
+        state.url
+      );
 
-        let data = response.data.sucessful;
-        if (data === true) {
-       return   response
+      let data = response.data.sucessful;
+      if (data === true) {
+        return response
 
-        }
-      } catch (err) {
-
-        console.log(err)
-        
       }
-      return [];
+    } catch (err) {
+
+      console.log(err)
+
+    }
+    return [];
   }
 
 }
 
 export const mutations = {
   async setURL(state, payload) {
-  state.url=payload
+    state.url = payload
   },
- 
+
   async showWait(state, payload) {
     if (payload) {
       state.dialoginfo = payload
@@ -67,9 +69,14 @@ export const mutations = {
 
 
   async YesOrNOClick(state, payload) {
-    if (state.yesorNoClickFunc.yesfunc) {
+    const yesfunc = state.yesorNoClickFunc.yesfunc
+    if (yesfunc) {
+      // Clear before invoking so a second rapid click on "Yes" (double-tap,
+      // or a click landing before the modal's fade-out finishes) can't
+      // re-enter and fire the same confirmed action twice.
+      state.yesorNoClickFunc = {}
       $("#yesorno").modal('hide')
-      await state.yesorNoClickFunc.yesfunc()
+      await yesfunc()
     }
   },
 
@@ -79,7 +86,7 @@ export const mutations = {
       await state.yesorNoClickFunc.nofunc()
 
   },
-  
+
   async showMessage(state, payload) {
     state.dialoginfo = payload
     await $("#okdialog").modal('show')
@@ -112,26 +119,18 @@ export const mutations = {
         page.commit('changeDialog', "Please wait!")
         page.commit('showWait')
         try {
-          payload.addfun(state, page, axios)
-          setTimeout(() => {
-            $("#waitdailog").modal('hide')
-
-
-            setTimeout(() => {
-
-              page.commit('showMessage', payload.message)
-            }, 200);
-          }, 500);
-        }
-        catch (error) {
-          this.error = error.message;
+          await payload.addfun(state, page, axios)
+        } finally {
           $("#waitdailog").modal('hide')
         }
-
+        setTimeout(() => {
+          page.commit('showMessage', payload.message)
+        }, 200);
       }
       catch (error) {
         console.log(error);
         this.error = error.message;
+        $("#waitdailog").modal('hide')
       }
     }
     this.commit('showSimpleYesOrNo', dat)
