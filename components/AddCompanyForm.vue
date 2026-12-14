@@ -22,10 +22,15 @@
         <!-- COMPANY TYPE -->
         <div class="form-group col-sm-6 flex-column d-flex">
           <label class="form-control-label">Company Type<span class="text-danger"> *</span></label>
-          <select id="companyType" name="companyType" v-model="formData.companytype" required>
-            <option :value="0">Pharmacy</option>
-            <option :value="1">Bookshop</option>
+          <select id="companyType" name="companyType" v-model="formData.companytype" required :disabled="loadingTypes">
+            <option value="" disabled>{{ loadingTypes ? 'Loading types...' : 'Select a company type' }}</option>
+            <option v-for="type in companyTypes" :key="type.id" :value="type.id">
+              {{ type.name }}
+            </option>
           </select>
+          <small v-if="companyTypes.length === 0 && !loadingTypes" class="text-muted">
+            No company types available. <a href="#" @click.prevent="openManageTypes">Create one</a>
+          </small>
         </div>
 
         <!-- LOCATION-->
@@ -85,6 +90,8 @@ export default {
   data() {
     return {
       companies: [],
+      companyTypes: [],
+      loadingTypes: false,
       formData: {
         name: '',
         tel1: "",
@@ -93,7 +100,7 @@ export default {
         address2: '',
         email: '',
         location: '',
-        companytype: null,
+        companytype: '',
       }
     };
   },
@@ -101,37 +108,69 @@ export default {
   computed: {
     isSubmitButtonDisabled() {
       return (
-        // this.formData.maincompanyid.trim() === '' ||
-        this.formData.name.trim() === ''
-        //   this.formData.companyType.trim() === '' ||
-        //   this.formData.location.trim() === '' ||
-        //   this.formData.tel1.trim() === '' ||
-        //   this.formData.tel2.trim() === '' ||
-        //   this.formData.address1.trim() === '' ||
-        //   this.formData.address2.trim() === '' ||
-        //   this.formData.email.trim() === ''
+        !this.formData.name || this.formData.name.trim() === ''
       );
     },
   },
 
   methods: {
+    async fetchCompanyTypes() {
+      this.loadingTypes = true;
+      try {
+        const response = await this.$axios.get(this.$store.state.urlBase + "rest/comp/allcompanytypes");
+        console.log('Company Types Response:', response.data);
+
+        if (response.data.sucessful) {
+          this.companyTypes = response.data.data || [];
+          console.log('Company types fetched successfully');
+        } else {
+          console.log('Could not fetch company types', response.data.message);
+        }
+      } catch (error) {
+        console.error("Error fetching company types:", error);
+      } finally {
+        this.loadingTypes = false;
+      }
+    },
+
+    openManageTypes() {
+      // Close the current modal and open the manage types modal
+      $('#addCompany').modal('hide');
+      $('#editCompany').modal('hide');
+      $('#manageCompanyTypes').modal('show');
+    },
+
     async submitAdded() {
       let dat = this;
+      const isEditing = this.company !== null && this.company !== undefined;
+      const action = isEditing ? 'update' : 'add';
+      const endpoint = isEditing ? 'rest/adcomp/edit' : 'rest/adcomp/add';
+
       let payload = {
-        info: "Are you sure you want to add " + dat.formData.name + "?",
+        info: `Are you sure you want to ${action} ${dat.formData.name}?`,
         addfun: async function (state, page, axios) {
           try {
-            let response = await dat.$axios.post(dat.$store.state.urlBase + "rest/adcomp/add", dat.formData);
+            let response = await dat.$axios.post(dat.$store.state.urlBase + endpoint, dat.formData);
             console.log(response);
 
             if (response.data.sucessful) {
-              dat.resetForm();
+              if (!isEditing) {
+                dat.resetForm();
+              }
               payload.message = response.data.message;
+
+              // Close the modal after successful operation
+              $('#addCompany').modal('hide');
+              $('#editCompany').modal('hide');
+
+              // Emit event to parent to refresh the list
+              dat.$emit('companyUpdated');
             } else {
               payload.message = response.data.message;
             }
           } catch (error) {
             console.log(error);
+            payload.message = "An error occurred while " + action + "ing the company";
           }
         },
       };
@@ -151,13 +190,26 @@ export default {
         email: '',
       };
     },
+  },
 
-    mounted() {
-      if (this.company) {
-        this.formData = { ...this.company };
-      }
+  mounted() {
+    // Fetch company types when component mounts
+    this.fetchCompanyTypes();
+
+    // Populate form if editing existing company
+    if (this.company) {
+      this.formData = { ...this.company };
     }
   },
+
+  watch: {
+    // Re-populate form if company prop changes
+    company(newCompany) {
+      if (newCompany) {
+        this.formData = { ...newCompany };
+      }
+    }
+  }
 
 };
 </script>

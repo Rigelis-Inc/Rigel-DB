@@ -18,7 +18,7 @@
       <div class="userRoleContainer">
         <ul v-for="(role, index) in allRoles" :key="index">
           <li>
-            <nuxt-link :to="role.address" :class="{'nav-link': true, active: role.address === selectedRoleAddress,}" 
+            <nuxt-link :to="role.address" :class="{ 'nav-link': true, active: role.address === selectedRoleAddress, }"
               @click="selectedRoleAddress = role.address">
               <div class="role-wrapper">
                 <i class="icon" :class="getRoleIconClass(role.name)"></i>
@@ -32,7 +32,7 @@
 
       <ul class="logoutItem">
         <li>
-          <nuxt-link to="/" :class="{'nav-link': true,}">
+          <nuxt-link to="/" :class="{ 'nav-link': true, }">
             <div class="role-wrapper">
               <i class="icon bx bx-user-circle"></i>
               <span class="iconName">Profile</span>
@@ -40,31 +40,16 @@
           </nuxt-link>
         </li>
       </ul>
-      
+
     </div>
 
     <!-- Modal -->
-    <div
-      class="modal fade"
-      id="exampleModal43"
-      tabindex="-1"
-      aria-labelledby="exampleModalLabel"
-      aria-hidden="true"
-    >
+    <div class="modal fade" id="exampleModal43" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
       <div class="modal-dialog modal-dialog-centered">
-        <div
-          class="modal-content"
-          style="margin-left: 170px; padding: 2rem; border-radius: 1rem"
-        >
+        <div class="modal-content" style="margin-left: 170px; padding: 2rem; border-radius: 1rem">
           <div class="modal-body" style="border-radius: 1rem">
-            <div
-              class="d-flex"
-              style="justify-content: center; margin-bottom: 0.5rem"
-            >
-              <i
-                class="bx bx-error-circle"
-                style="font-size: 4rem; color: hsl(331, 100%, 50%)"
-              ></i>
+            <div class="d-flex" style="justify-content: center; margin-bottom: 0.5rem">
+              <i class="bx bx-error-circle" style="font-size: 4rem; color: hsl(331, 100%, 50%)"></i>
             </div>
             <div>
               <h5 style="text-align: center">
@@ -72,27 +57,16 @@
                 Are you sure you want to log out?
               </h5>
             </div>
-            <div
-              class="d-flex"
-              style="margin-top: 1rem; justify-content: center"
-            >
+            <div class="d-flex" style="margin-top: 1rem; justify-content: center">
               <div style="width: 50%">
-                <button
-                  style="width: 90%; padding: 0.3rem"
-                  type="button"
-                  @click="runLogout"
-                  class="btn btn-danger text-white"
-                >
+                <button style="width: 90%; padding: 0.3rem" type="button" @click="runLogout"
+                  class="btn btn-danger text-white">
                   Yes
                 </button>
               </div>
               <div style="width: 50%">
-                <button
-                  style="width: 90%; padding: 0.3rem"
-                  type="button"
-                  data-bs-dismiss="modal"
-                  class="btn btn-secondary text-white"
-                >
+                <button style="width: 90%; padding: 0.3rem" type="button" data-bs-dismiss="modal"
+                  class="btn btn-secondary text-white">
                   No
                 </button>
               </div>
@@ -167,6 +141,10 @@ export default {
         {
           name: "Master List",
           address: "/masterlist",
+        },
+        {
+          name: "Classification",
+          address: "/classification",
         },
         {
           name: "Version Monitor",
@@ -247,7 +225,7 @@ export default {
           console.log("Logged out");
           try {
             clearInterval(this.timermoniter);
-          } catch (err) {}
+          } catch (err) { }
           window.location.reload(true);
         } else {
           // console.log("LOGGED IN");
@@ -256,7 +234,7 @@ export default {
         this.error = error.message;
         console.log(error);
       }
-      },
+    },
 
     getRoleIconClass(roleName) {
       switch (roleName) {
@@ -268,6 +246,8 @@ export default {
           return "bx bx-analyse";
         case "Master List":
           return "bx bx-history";
+        case "Classification":
+          return "bx bx-category";
         case "Version Monitor":
           return "bx bx-cube-alt";
         case "Settings":
@@ -317,7 +297,6 @@ export default {
 
 
 <style scoped>
-
 * {
   margin: 0;
   padding: 0;
