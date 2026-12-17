@@ -1,13 +1,9 @@
 <template>
-  <div>
-    <div class="input-group">
-    <input type="text" @input="search" :placeholder="placeholder">
-      <div class="input-group-append">
-        <button class="btn btn-secondary" type="button">
-          <i class="bx bx-search"></i>
-        </button>
-      </div>
-    </div>
+  <div class="search-bar">
+    <input type="text" @input="search" :placeholder="placeholder" />
+    <button class="search-bar-btn" type="button" tabindex="-1" aria-label="Search">
+      <i class="bx bx-search"></i>
+    </button>
   </div>
 </template>
 

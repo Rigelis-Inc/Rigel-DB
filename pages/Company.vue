@@ -4,7 +4,7 @@
       <div class="div1 card">
         <div class="card h-100">
           <div class="card-body">
-            <div class="d-flex justify-content-between align-items-right col-12">
+            <div class="list-toolbar">
               <!-- <h3 class="text-primary">Company List</h3> -->
               <div>
                 <SearchForm2 @search="handleSearch" />

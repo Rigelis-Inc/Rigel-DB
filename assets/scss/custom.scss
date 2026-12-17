@@ -11,46 +11,8 @@ $light: hsl(210, 11%, 71%);
 // Font Variables
 $font-family-base: "Poppins", sans-serif;
  
-// Custom Button
-.custom-btn {
-  width: 100px;
-  height: 40px;
-  color: #fff;
-  border-radius: 5px;
-  padding: 10px 25px;
-  font-family: "Lato", sans-serif;
-  font-weight: 500;
-  background: transparent;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  position: relative;
-  display: inline-block;
-  box-shadow:
-    inset 2px 2px 2px 0px rgba(255, 255, 255, 0.5),
-    7px 7px 20px 0px rgba(0, 0, 0, 0.1),
-    4px 4px 5px 0px rgba(0, 0, 0, 0.1);
-  outline: none;
-}
-
-.btn-2 {
-  background: rgb(96, 9, 240);
-  background: linear-gradient(0deg, rgba(96, 9, 240, 1) 0%, rgba(129, 5, 240, 1) 100%);
-  border: none;
-}
-.btn-2:before {
-  height: 0%;
-  width: 2px;
-}
-.btn-2:hover {
-  box-shadow:
-    4px 4px 6px 0 rgba(255, 255, 255, 0.5),
-    -4px -4px 6px 0 rgba(116, 125, 136, 0.5),
-    inset -4px -4px 6px 0 rgba(255, 255, 255, 0.2),
-    inset 4px 4px 6px 0 rgba(0, 0, 0, 0.4);
-}
-
 html {
-  font-size: 13px;
+  font-size: 15px;
 }
 
 body {
@@ -113,7 +75,7 @@ body {
 }
 
 .modal {
-  z-index: 20000px;
+  z-index: 20000;
 }
 
 th {
@@ -156,3 +118,277 @@ td {
   }
 }
 @import "~/node_modules/bootstrap/scss/bootstrap";
+
+$field-border: #d9d2ea;
+$field-text: #2c2440;
+
+.btn,
+.custom-btn,
+.btn-2,
+.btn-primary {
+  height: 42px;
+  min-height: 42px;
+  padding: 0 1rem;
+  border: none;
+  border-radius: 10px;
+  font-family: $font-family-base;
+  font-weight: 600;
+  box-shadow: none;
+  width: auto;
+}
+
+.custom-btn,
+.btn-2,
+.btn-primary {
+  background: $primary;
+  color: #fff;
+}
+
+.custom-btn:hover,
+.btn-2:hover,
+.btn-primary:hover {
+  background: hsl(264, 39%, 42%);
+  color: #fff;
+  box-shadow: none;
+}
+
+.btn-secondary {
+  background: #efeaf6;
+  color: hsl(264, 39%, 40%);
+  border: none;
+}
+
+.btn-secondary:hover {
+  background: #e4dcef;
+  color: hsl(264, 39%, 32%);
+}
+
+.btn-outline-primary {
+  background: #fff;
+  color: $primary;
+  border: 1px solid $primary;
+}
+
+.btn-danger {
+  background: $danger;
+  color: #fff;
+}
+
+input[type="text"],
+input[type="number"],
+input[type="tel"],
+input[type="email"],
+input[type="password"],
+input[type="search"],
+input[type="url"],
+input:not([type]),
+select,
+.form-select {
+  height: 42px;
+  min-height: 42px;
+  padding: 0 0.85rem;
+  border: 1px solid $field-border;
+  border-radius: 10px;
+  background-color: #fff;
+  color: $field-text;
+  font-family: inherit;
+  font-size: 0.95rem;
+  box-shadow: none;
+}
+
+select,
+.form-select {
+  padding-right: 2rem;
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%235c5470' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 5l6 6 6-6'/%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  background-size: 12px 10px;
+  appearance: none;
+}
+
+textarea {
+  min-height: 96px;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid $field-border;
+  border-radius: 10px;
+  background: #fff;
+  color: $field-text;
+  font-family: inherit;
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus,
+input[type="tel"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus,
+input[type="search"]:focus,
+input[type="url"]:focus,
+input:not([type]):focus,
+select:focus,
+.form-select:focus,
+textarea:focus {
+  border-color: $primary;
+  box-shadow: 0 0 0 3px rgba(109, 40, 180, 0.16);
+  outline: none;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea,
+.modal-body input,
+.modal-body select,
+.modal-body textarea {
+  width: 100%;
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+  accent-color: $primary;
+}
+
+.list-toolbar,
+.page-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.search-bar {
+  display: flex;
+  align-items: center;
+  width: 320px;
+  max-width: 100%;
+  height: 42px;
+}
+
+.search-bar input {
+  flex: 1 1 auto;
+  width: 1%;
+  height: 42px;
+  min-height: 42px;
+  margin: 0;
+  border-right: none;
+  border-radius: 10px 0 0 10px;
+}
+
+.search-bar-btn {
+  flex: 0 0 42px;
+  width: 42px;
+  height: 42px;
+  min-height: 42px;
+  padding: 0;
+  border: 1px solid $primary;
+  border-radius: 0 10px 10px 0;
+  background: $primary;
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card {
+  border: none;
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgba(44, 36, 64, 0.06);
+}
+
+.app-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  height: 42px;
+  padding: 3px;
+  border-radius: 12px;
+  background: #f3eefe;
+}
+
+.app-tab {
+  height: 36px;
+  padding: 0 0.9rem;
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  color: hsl(264, 39%, 40%);
+  font-family: inherit;
+  font-weight: 600;
+}
+
+.app-tab.active {
+  background: $primary;
+  color: #fff;
+}
+
+.dropdown-menu {
+  border: none;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(44, 36, 64, 0.12);
+}
+
+body {
+  background: #f5f3f8;
+}
+
+@media (max-width: 991px) {
+  .container-fluid,
+  .div1 {
+    height: auto !important;
+  }
+
+  .tableFixHead2 {
+    overflow: visible;
+    max-height: none;
+  }
+
+  .table {
+    min-width: 0;
+  }
+
+  .table thead {
+    display: none;
+  }
+
+  .table tr {
+    display: block;
+    margin-bottom: 0.75rem;
+    padding: 0.35rem 0.75rem;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(44, 36, 64, 0.06);
+  }
+
+  .table td {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    border: none;
+    border-bottom: 1px solid #f0ebf6;
+    text-align: right;
+  }
+
+  .table td::before {
+    content: attr(data-label);
+    font-weight: 600;
+    color: #5c5470;
+    text-align: left;
+  }
+
+  .table td:empty::before,
+  .table tr.is-span-row td::before,
+  .table td[data-label=""]::before {
+    content: none;
+  }
+
+  .list-toolbar,
+  .page-toolbar,
+  .app-tabs,
+  .card-body > .d-flex {
+    flex-wrap: wrap;
+  }
+
+  .search-bar,
+  .toolbar-field {
+    width: 100%;
+  }
+}

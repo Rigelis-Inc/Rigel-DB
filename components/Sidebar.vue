@@ -1,7 +1,7 @@
 <template>
   <div>
-    <div :class="['sidebar', { active: isSidebarActive }]" @mouseenter="isSidebarActive = true"
-      @mouseleave="isSidebarActive = false">
+    <div :class="['sidebar', { active: isSidebarActive }]" @mouseenter="onSidebarEnter"
+      @mouseleave="onSidebarLeave">
       <div class="top">
         <div class="logo">
           <nuxt-link to="/company">
@@ -18,8 +18,8 @@
       <div class="userRoleContainer">
         <ul v-for="(role, index) in allRoles" :key="index">
           <li>
-            <nuxt-link :to="role.address" :class="{ 'nav-link': true, active: role.address === selectedRoleAddress, }"
-              @click="selectedRoleAddress = role.address">
+            <nuxt-link :to="role.address" :class="{'nav-link': true, active: role.address === selectedRoleAddress,}" 
+              @click.native="selectRole(role.address)">
               <div class="role-wrapper">
                 <i class="icon" :class="getRoleIconClass(role.name)"></i>
                 <span class="iconName">{{ (role.name) }}</span>
@@ -32,7 +32,7 @@
 
       <ul class="logoutItem">
         <li>
-          <nuxt-link to="/" :class="{ 'nav-link': true, }">
+          <nuxt-link to="/" :class="{'nav-link': true,}" @click.native="selectRole('/')">
             <div class="role-wrapper">
               <i class="icon bx bx-user-circle"></i>
               <span class="iconName">Profile</span>
@@ -40,16 +40,31 @@
           </nuxt-link>
         </li>
       </ul>
-
+      
     </div>
 
     <!-- Modal -->
-    <div class="modal fade" id="exampleModal43" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div
+      class="modal fade"
+      id="exampleModal43"
+      tabindex="-1"
+      aria-labelledby="exampleModalLabel"
+      aria-hidden="true"
+    >
       <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content" style="margin-left: 170px; padding: 2rem; border-radius: 1rem">
+        <div
+          class="modal-content"
+          style="margin-left: 170px; padding: 2rem; border-radius: 1rem"
+        >
           <div class="modal-body" style="border-radius: 1rem">
-            <div class="d-flex" style="justify-content: center; margin-bottom: 0.5rem">
-              <i class="bx bx-error-circle" style="font-size: 4rem; color: hsl(331, 100%, 50%)"></i>
+            <div
+              class="d-flex"
+              style="justify-content: center; margin-bottom: 0.5rem"
+            >
+              <i
+                class="bx bx-error-circle"
+                style="font-size: 4rem; color: hsl(331, 100%, 50%)"
+              ></i>
             </div>
             <div>
               <h5 style="text-align: center">
@@ -57,16 +72,27 @@
                 Are you sure you want to log out?
               </h5>
             </div>
-            <div class="d-flex" style="margin-top: 1rem; justify-content: center">
+            <div
+              class="d-flex"
+              style="margin-top: 1rem; justify-content: center"
+            >
               <div style="width: 50%">
-                <button style="width: 90%; padding: 0.3rem" type="button" @click="runLogout"
-                  class="btn btn-danger text-white">
+                <button
+                  style="width: 90%; padding: 0.3rem"
+                  type="button"
+                  @click="runLogout"
+                  class="btn btn-danger text-white"
+                >
                   Yes
                 </button>
               </div>
               <div style="width: 50%">
-                <button style="width: 90%; padding: 0.3rem" type="button" data-bs-dismiss="modal"
-                  class="btn btn-secondary text-white">
+                <button
+                  style="width: 90%; padding: 0.3rem"
+                  type="button"
+                  data-bs-dismiss="modal"
+                  class="btn btn-secondary text-white"
+                >
                   No
                 </button>
               </div>
@@ -76,34 +102,33 @@
       </div>
     </div>
 
+    <div v-if="isNarrow && isSidebarActive" class="sidebar-backdrop" @click="isSidebarActive = false"></div>
+
     <!-- NAVBAR BEGINS-->
     <div class="main-content">
       <div>
-        <div class="navBar card">
-          <div style="display: flex; justify-content: space-between">
+        <div class="navBar">
+          <button v-if="isNarrow" type="button" class="menu-btn" @click="isSidebarActive = !isSidebarActive" aria-label="Menu">
+            <i class="bx" :class="isSidebarActive ? 'bx-x' : 'bx-menu'"></i>
+          </button>
+          <div class="nav-place">
+            <h6 class="bold">New Discovery Pharmacy</h6>
+            <p>Nii Awoshika St. - Tabora</p>
+          </div>
+          <div class="nav-time">
+            <h6 class="bold">{{ currentTime }}</h6>
+            <p>{{ currentDate }}</p>
+            <p class="nav-meta">{{ ip }} · {{ host }}</p>
+          </div>
+          <div class="nav-user">
+            <img src="../assets/images/Iman Gadzhi.jpg" class="user-img2" alt="" />
             <div>
-              <h6 class="bold">NEW DISCOVERY PHARMACY</h6>
-              <h6>NII AWOSHIKA ST.-TABORA</h6>
+              <h6 class="bold">Andrew</h6>
+              <p>Admin</p>
             </div>
-            <div>
-              <h6 class="bold" style="text-align: center">
-                {{ currentTime }} &nbsp; {{ currentDate }}
-              </h6>
-              <p style="text-align: right; margin-right: 1rem; font-size: 11px">
-                &nbsp; Server IP : {{ ip }} Server Name:&nbsp;{{ host }}
-              </p>
-            </div>
-            <div style="display: flex">
-              <img style="margin-right: 20px" src="../assets/images/Iman Gadzhi.jpg" class="user-img2" />
-              <div>
-                <h6 class="bold">Welcome Andrew</h6>
-                <p>ADMIN</p>
-              </div>
-              <!-- ========= log out ====== -->
-              <div>
-                <i class="bx bx-log-out userLogOut2" data-bs-toggle="modal" data-bs-target="#exampleModal43"></i>
-              </div>
-            </div>
+            <button type="button" class="logout-btn" data-bs-toggle="modal" data-bs-target="#exampleModal43" title="Log out">
+              <i class="bx bx-log-out"></i>
+            </button>
           </div>
         </div>
         <nuxt />
@@ -121,6 +146,7 @@ export default {
       currentTime: "",
       currentDate: "",
       isSidebarActive: false,
+      isNarrow: false,
       selectedRoleTag: "",
       selectedRoleAddress: "",
       ip: "172.31.87.122",
@@ -131,8 +157,8 @@ export default {
           address: "/company",
         },
         {
-          name: "Server",
-          address: "/server",
+          name: "Server Ports",
+          address: "/serverports",
         },
         {
           name: "Database",
@@ -214,6 +240,32 @@ export default {
       this.selectedRoleAddress = "";
     },
 
+    checkWidth() {
+      this.isNarrow = window.innerWidth <= 991;
+      if (!this.isNarrow) {
+        this.isSidebarActive = false;
+      }
+    },
+
+    onSidebarEnter() {
+      if (!this.isNarrow) {
+        this.isSidebarActive = true;
+      }
+    },
+
+    onSidebarLeave() {
+      if (!this.isNarrow) {
+        this.isSidebarActive = false;
+      }
+    },
+
+    selectRole(address) {
+      this.selectedRoleAddress = address;
+      if (this.isNarrow) {
+        this.isSidebarActive = false;
+      }
+    },
+
     async runLogout() {
       try {
         let response = await this.$axios.get(
@@ -225,7 +277,7 @@ export default {
           console.log("Logged out");
           try {
             clearInterval(this.timermoniter);
-          } catch (err) { }
+          } catch (err) {}
           window.location.reload(true);
         } else {
           // console.log("LOGGED IN");
@@ -234,14 +286,14 @@ export default {
         this.error = error.message;
         console.log(error);
       }
-    },
+      },
 
     getRoleIconClass(roleName) {
       switch (roleName) {
         case "Company":
           return "bx bxs-business";
-        case "Server":
-          return "bx bx-pie-chart-alt-2";
+        case "Server Ports":
+          return "bx bx-server";
         case "Database":
           return "bx bx-analyse";
         case "Master List":
@@ -280,16 +332,22 @@ export default {
     }, 30000);
 
     this.selectedRoleAddress = this.$route.path;
+    this.checkWidth();
+    window.addEventListener('resize', this.checkWidth);
   },
 
 
   beforeDestroy() {
     clearInterval(this.timer);
+    window.removeEventListener('resize', this.checkWidth);
   },
 
   watch: {
     '$route.path'(newPath) {
       this.selectedRoleAddress = newPath;
+      if (this.isNarrow) {
+        this.isSidebarActive = false;
+      }
     }
   },
 };
@@ -297,6 +355,7 @@ export default {
 
 
 <style scoped>
+
 * {
   margin: 0;
   padding: 0;
@@ -307,19 +366,71 @@ body {
   overflow-x: hidden;
 }
 
-.card {
-  background-color: #fff;
-  box-shadow: rgba(60, 64, 67, 0.3) 0px 1px 2px 0px,
-    rgba(60, 64, 67, 0.15) 0px 2px 6px 2px;
-  padding: 8px 15px;
-  border-radius: 10px;
+.navBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0.75rem 1rem 0;
+  padding: 0.85rem 1.1rem;
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgba(44, 36, 64, 0.06);
 }
 
-.navBar {
-  margin-top: 0.4rem;
-  margin-left: 0.8rem;
-  margin-right: 0.8rem;
-  z-index: 1;
+.navBar h6,
+.navBar p {
+  margin: 0;
+}
+
+.navBar p {
+  color: #7b748c;
+  font-size: 0.78rem;
+}
+
+.nav-time {
+  text-align: center;
+}
+
+.nav-meta {
+  margin-top: 0.15rem;
+}
+
+.nav-user {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.logout-btn {
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 10px;
+  background: #fdecec;
+  color: hsl(0, 80%, 47%);
+  font-size: 1.2rem;
+}
+
+.menu-btn {
+  width: 42px;
+  height: 42px;
+  border: none;
+  border-radius: 12px;
+  background: #f6f1fc;
+  color: hsl(264, 39%, 40%);
+  font-size: 1.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+}
+
+.sidebar-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(36, 20, 63, 0.45);
+  z-index: 2;
 }
 
 .rlogo {
@@ -351,25 +462,21 @@ body {
 }
 
 .sidebar ul li a.active {
-  background-color: hsl(264, 39%, 51%);
-  color: white;
+  background: #fff;
+  color: hsl(264, 39%, 40%);
 }
-
-
 
 .sidebar {
   position: fixed;
   top: 0;
   left: 0;
   height: 100vh;
-  width: 70px;
-  background-color: #fff;
-  box-shadow: rgba(99, 99, 99, 0.2) 0px 2px 8px 0px;
-  padding: 0.4rem;
-  transition: all 0.5s ease;
+  width: 76px;
+  background: #24143f;
+  padding: 0.6rem 0.4rem;
+  transition: width 0.25s ease;
   display: flex;
   flex-direction: column;
-  height: 100vh;
   z-index: 3;
 }
 
@@ -396,13 +503,13 @@ body {
   margin: 1rem 0;
 }
 
-.sidebar.active~.main-content {
-  left: 250px;
-  width: calc(100% - 250px);
+.sidebar.active ~ .main-content {
+  left: 240px;
+  width: calc(100% - 240px);
 }
 
 .sidebar.active {
-  width: 250px;
+  width: 240px;
 }
 
 .sidebar #btn {
@@ -424,7 +531,7 @@ body {
 }
 
 .sidebar .top .logo {
-  color: #12171e;
+  color: #fff;
   display: flex;
   height: 50px;
   width: 100%;
@@ -499,14 +606,11 @@ body {
 
 .icon {
   font-size: 20px;
-}
-
-.icon:hover {
-  background-color: hsl(264, 39%, 51%);
-  color: #fff;
-  width: 90%;
-  font-size: 30px;
-  align-items: flex-start;
+  width: 42px;
+  height: 42px;
+  line-height: 42px;
+  text-align: center;
+  border-radius: 12px;
 }
 
 .role-wrapper {
@@ -527,26 +631,27 @@ body {
 }
 
 .sidebar ul li a {
-  width: 90%;
-  color: hsl(264, 39%, 51%);
+  width: 100%;
+  min-height: 46px;
+  color: #efe9f8;
   display: flex;
+  align-items: center;
   text-decoration: none;
-  border-radius: 0.8rem;
+  border-radius: 12px;
+  padding: 0 0.25rem;
 }
 
 .sidebar ul li a:hover {
-  background-color: hsl(264, 39%, 51%);
+  background: rgba(255, 255, 255, 0.1);
   color: #fff;
-  font-size: 25px;
 }
 
 .sidebar ul li a i {
-  text-align: left;
-  height: 50px;
-  min-width: 50px;
-  border-radius: 15px;
-  line-height: 50px;
-  padding-left: 10px;
+  text-align: center;
+  height: 42px;
+  min-width: 42px;
+  border-radius: 12px;
+  line-height: 42px;
 }
 
 .sidebar .nav-item {
@@ -581,15 +686,71 @@ body {
 
 .main-content {
   position: relative;
-  height: 100vh;
+  min-height: 100vh;
   top: 0;
-  left: 70px;
-  transition: all 0.5s ease;
-  width: calc(100% - 70px);
-  /* background: rgba(254, 255, 255, 0.49);
-  border-radius: 16px;
-  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
-  backdrop-filter: blur(17.1px);
-  -webkit-backdrop-filter: blur(17.1px); */
+  left: 76px;
+  transition: all 0.25s ease;
+  width: calc(100% - 76px);
+  background: #f5f3f8;
+}
+
+@media (max-width: 991px) {
+  .sidebar {
+    width: 260px;
+    transform: translateX(-105%);
+    z-index: 4;
+  }
+
+  .sidebar.active {
+    transform: translateX(0);
+    width: 260px;
+  }
+
+  .sidebar.active ~ .main-content,
+  .main-content {
+    left: 0;
+    width: 100%;
+  }
+
+  .sidebar #btn {
+    display: none;
+  }
+
+  .sidebar .top .logo,
+  .sidebar .iconName,
+  .sidebar p {
+    opacity: 1;
+  }
+
+  .sidebar ul li .tooltip {
+    display: none;
+  }
+
+  .navBar {
+    flex-wrap: wrap;
+    margin: 0.5rem;
+    gap: 0.65rem;
+  }
+
+  .nav-place {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .nav-time {
+    flex: 1 1 100%;
+    text-align: left;
+  }
+
+  .nav-user p,
+  .nav-meta {
+    display: none;
+  }
+}
+
+@media (max-width: 575px) {
+  .nav-time {
+    display: none;
+  }
 }
 </style>

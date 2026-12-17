@@ -544,10 +544,9 @@ export default {
 
 .tabs {
   position: relative;
-  margin: 3rem 0;
-  background: hsl(264, 39%, 51%);
-  height: 14.75rem;
-
+  margin: 1rem 0 0;
+  background: transparent;
+  min-height: 42rem;
 }
 
 .tabs::before,
@@ -556,13 +555,34 @@ export default {
   display: table;
 }
 
+.btn-1,
+.btn-2 {
+  min-height: 32px;
+  padding: 0.25rem 0.7rem;
+  border: none;
+  border-radius: 8px;
+  font-family: "Poppins", sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
 .btn-1 {
-  background: blue;
+  background: hsl(264, 39%, 51%);
+  color: #fff;
+}
+
+.btn-1:hover {
+  background: hsl(264, 39%, 42%);
   color: #fff;
 }
 
 .btn-2 {
-  background: #ED0800;
+  background: hsl(0, 80%, 47%);
+  color: #fff;
+}
+
+.btn-2:hover {
+  background: hsl(0, 80%, 40%);
   color: #fff;
 }
 
@@ -581,20 +601,23 @@ export default {
 .tab-label {
   position: relative;
   display: block;
-  line-height: 2.75em;
-  height: 3em;
-  padding: 0 1.618em;
-  background: hsl(264, 39%, 51%);
-  border-right: 0.125rem solid hsl(264, 39%, 51%);
-  color: #fff;
+  line-height: 1.2;
+  height: auto;
+  margin: 0 0.25rem 0.75rem 0;
+  padding: 0.55rem 0.95rem;
+  background: #fff;
+  border: none;
+  border-radius: 10px;
+  color: #5c5470;
+  font-weight: 600;
   cursor: pointer;
   top: 0;
-  transition: all 0.25s;
+  box-shadow: 0 8px 24px rgba(44, 36, 64, 0.06);
 }
 
 .tab-label:hover {
-  top: -0.25rem;
-  transition: top 0.25s;
+  color: hsl(264, 39%, 51%);
+  background: #f6f1fc;
 }
 
 .tab-content {
@@ -603,24 +626,24 @@ export default {
   width: 100%;
   position: absolute;
   z-index: 1;
-  top: 2.75em;
+  top: 3.4rem;
   left: 0;
-  padding: 1.618rem;
+  padding: 1.25rem;
   background: #fff;
-  color: #2c3e50;
-  border-bottom: 0.25rem solid #bdc3c7;
+  color: #2c2440;
+  border: none;
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgba(44, 36, 64, 0.06);
   opacity: 0;
-  transition: all 0.35s;
+  transition: opacity 0.2s ease;
 }
 
 .tab-switch:checked+.tab-label {
-  background: #fff;
-  color: #2c3e50;
-  border-bottom: 0;
-  border-right: 0.125rem solid #fff;
-  transition: all 0.35s;
+  background: hsl(264, 39%, 51%);
+  color: #fff;
+  border: none;
   z-index: 1;
-  top: -0.0625rem;
+  top: 0;
 }
 
 .tab-switch:checked+label+.tab-content {
@@ -635,12 +658,40 @@ export default {
   vertical-align: middle;
 }
 
-button {
-  background-color: #2f64e1;
-  padding: 4px 8px;
-  border: none;
-  border-radius: 10px;
-  color: #fff;
-  margin-left: 10px;
+.tab-content input[type="text"] {
+  width: 240px;
+  margin-right: 0.6rem;
+}
+
+@media (max-width: 991px) {
+  .tabs {
+    min-height: 0;
+  }
+
+  .tab {
+    float: none;
+    display: inline-block;
+  }
+
+  .tab-content {
+    position: relative;
+    top: 0;
+    height: auto;
+    max-height: 70vh;
+    display: none;
+  }
+
+  .tab-switch:checked + label + .tab-content {
+    display: block;
+  }
+
+  .tab-content input[type="text"] {
+    width: 100%;
+    margin: 0 0 0.6rem;
+  }
+
+  .wrapper {
+    width: 100%;
+  }
 }
 </style>

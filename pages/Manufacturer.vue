@@ -4,7 +4,7 @@
 			<div class="div1 card">
 				<div class="card h-100">
 					<div class="card-body">
-						<div class="col-12 d-flex justify-content-between align-items-center">
+						<div class="list-toolbar">
 							<div>
 								<SearchForm2 :placeholder="customPlaceholder" />
 							</div>

@@ -49,6 +49,10 @@ export default {
     {
       src: "~/node_modules/bootstrap/dist/js/bootstrap.bundle.min.js",
       mode: "client"
+    },
+    {
+      src: "~/plugins/table-cards.js",
+      mode: "client"
     }
   ],
 
@@ -67,6 +71,18 @@ export default {
   // Build Configuration: https://go.nuxtjs.dev/config-build
   build: {
     publicPath: "nuxt/",
+    postcss: {
+      postcssOptions: {
+        plugins: {
+          cssnano: {
+            preset: ["default", {
+              minifyFontValues: { removeQuotes: false },
+              svgo: false
+            }]
+          }
+        }
+      }
+    }
   },
 
   //   axios: {

@@ -3,7 +3,7 @@
     <div class="parent">
       <div class="div1 card__outer">
         <div class="m-2">
-        <div class="d-flex justify-content-between">
+        <div class="list-toolbar">
           <h4>Rigelis: <span class="text-primary"><strong>V-3.5</strong></span></h4>
           <SearchForm2 />
         </div>

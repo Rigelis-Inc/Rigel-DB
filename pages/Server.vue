@@ -3,7 +3,7 @@
     <div class="parent">
       <div class="div1 card">
         <div class="m-2">
-          <div class="d-flex justify-content-between align-items-right col-12">
+          <div class="list-toolbar">
             <SearchForm2 />
 
             <!-- Search Filter -->
